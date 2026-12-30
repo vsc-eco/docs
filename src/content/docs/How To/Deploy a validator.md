@@ -37,7 +37,13 @@ For real-time log observation, use `docker logs go-vsc-node -f`.
 
 ## Maintenance
 
-The node is designed to self-update as necessary. However, on rare occasions, the deployment configuration may require manual updates not covered by automatic updates. Should such a situation arise, we will inform the community through our usual communication channels [discord](http://discord.gg/yvGXZsQTU6) and [twitter](https://twitter.com/vsc_eco).
+You update the node yourself. We announce every new version on [discord](http://discord.gg/yvGXZsQTU6) and [twitter](https://twitter.com/vsc_eco). Please update soon after that, because the network can only switch to a new version when enough nodes run it. In your `vsc-deployment` folder, run:
 
-You can disable automatic updates by setting the environment variable `AUTO_UPDATE` to *false*. However, we recommend to keep this feature enabled to ensure the node is always up-to-date. In our rapidly evolving ecosystem, it's crucial to keep the node updated for optimal network health.
+```sh
+docker compose up -d
+```
+
+This downloads the newest node image and, if there is a new one, restarts the node on it. If the announcement says that the `vsc-deployment` repository changed too, run `git pull` first.
+
+Automatic updates are off by default. Keep them off on a mainnet node: that server holds a share of the bridge keys, and an automatic update runs whatever was published last.
 
